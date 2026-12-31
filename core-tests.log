@@ -1,0 +1,79 @@
+Building for debugging...
+[0/12] /Users/runner/work/StarCam/StarCam/Core/.build/arm64-apple-macosx/debug/StarCorePackageTests.derived/runner.swift
+[0/12] Write sources
+[2/12] Write StarSim-entitlement.plist
+[2/12] Write sources
+[6/12] Write swift-version-7974D3F7F03D5E95.txt
+[8/22] Compiling StarCore Files.swift
+[9/22] Compiling StarCore Horizon.swift
+[10/22] Compiling StarCore Matrix.swift
+[11/22] Compiling StarCore Meteor.swift
+[12/26] Emitting module StarCore
+[13/26] Compiling StarCore Aligner.swift
+[14/26] Compiling StarCore Astro.swift
+[15/26] Compiling StarCore Demosaic.swift
+[16/26] Compiling StarCore Develop.swift
+[17/26] Compiling StarCore Exposure.swift
+[18/26] Compiling StarCore Mosaic.swift
+[19/26] Compiling StarCore Plane.swift
+[20/26] Compiling StarCore Stacker.swift
+[21/26] Compiling StarCore StarDetector.swift
+[22/32] Emitting module StarSim
+[23/32] Compiling StarSim main.swift
+[23/32] Write Objects.LinkFileList
+[24/32] Linking StarSim
+[25/32] Applying StarSim
+[27/32] Emitting module StarCoreTests
+[28/33] Compiling StarCoreTests AstroTests.swift
+[29/33] Compiling StarCoreTests FileTests.swift
+[30/33] Compiling StarCoreTests PictureTests.swift
+[31/33] Compiling StarCoreTests SkyTests.swift
+[32/35] Compiling StarCorePackageTests runner.swift
+[33/35] Emitting module StarCorePackageTests
+[33/35] Write Objects.LinkFileList
+[34/35] Linking StarCorePackageTests
+Build complete! (39.76s)
+[1/40] Testing StarCoreTests.AstroTests/testMoon
+[2/40] Testing StarCoreTests.AstroTests/testMoonPhases
+[3/40] Testing StarCoreTests.AstroTests/testGalacticCentre
+[4/40] Testing StarCoreTests.AstroTests/testProjection
+[5/40] Testing StarCoreTests.AstroTests/testPolarisStandsAtTheLatitude
+[6/40] Testing StarCoreTests.AstroTests/testNoMilkyWayCentreInJanuaryEvenings
+[7/40] Testing StarCoreTests.AstroTests/testSiderealTime
+[8/40] Testing StarCoreTests.AstroTests/testSun
+[9/40] Testing StarCoreTests.AstroTests/testSummerNightInTaiwan
+[10/40] Testing StarCoreTests.FileTests/testExposureAdvice
+[11/40] Testing StarCoreTests.FileTests/testFITSLayout
+[12/40] Testing StarCoreTests.FileTests/testColourMatrixKeepsGrey
+[13/40] Testing StarCoreTests.FileTests/testFocusSweepFindsTheLowestPoint
+[14/40] Testing StarCoreTests.FileTests/testReadsDNG
+[15/40] Testing StarCoreTests.FileTests/testTIFFLayout
+[16/40] Testing StarCoreTests.PictureTests/testDemosaicOfGreyIsExact
+[17/40] Testing StarCoreTests.PictureTests/testDemosaicKeepsPlainColoursForEveryPattern
+[18/40] Testing StarCoreTests.PictureTests/testHotPixelGoesAndStarStays
+[19/40] Testing StarCoreTests.PictureTests/testLightenKeepsTheBrightest
+[20/40] Testing StarCoreTests.PictureTests/testMeanLowersNoiseByTheRoot
+[21/40] Testing StarCoreTests.PictureTests/testHorizonFromEverySide
+[22/40] Testing StarCoreTests.PictureTests/testNoHorizonInAPlainSky
+[23/40] Testing StarCoreTests.PictureTests/testSatelliteIsLeftOutWheneverItComes
+[24/40] Testing StarCoreTests.PictureTests/testMeteorIsFoundAndSatelliteIsNot
+[25/40] Testing StarCoreTests.PictureTests/testStretchPutsTheSkyWhereItBelongs
+[26/40] Testing StarCoreTests.PictureTests/testGradientFindsLightPollutionAndLeavesTheBand
+[27/40] Testing StarCoreTests.PictureTests/testWaveletsWithoutAnyWishChangeNothing
+[28/40] Testing StarCoreTests.PictureTests/testTreesAroundAFreeSky
+[29/40] Testing StarCoreTests.SkyTests/testBlurredStarsHaveALargerRadius
+[30/40] Testing StarCoreTests.SkyTests/testEmptyNoiseHasNoStars
+[31/40] Testing StarCoreTests.SkyTests/testFindsStarsAtTheRightPlace
+[32/40] Testing StarCoreTests.SkyTests/testGridAgreesWithTheWarp
+[33/40] Testing StarCoreTests.SkyTests/testJoinedPictureHasNoSeam
+[34/40] Testing StarCoreTests.SkyTests/testJoinsTheMainLensToTheUltraWideOne
+[35/40] Testing StarCoreTests.SkyTests/testLensGoesBothWays
+[36/40] Testing StarCoreTests.SkyTests/testRefusesADifferentSky
+[37/40] Testing StarCoreTests.SkyTests/testRotationStaysARotation
+[38/40] Testing StarCoreTests.SkyTests/testScaledWarpAgrees
+[39/40] Testing StarCoreTests.SkyTests/testFindsTheSkyAgainAfterAPush
+[40/40] Testing StarCoreTests.SkyTests/testFollowsTheSkyAndLearnsTheLens
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
