@@ -110,7 +110,13 @@ struct TonightLine: View {
     guard let plan else { return isDenied ? "開啟定位後，會告訴你今晚銀河幾點最高。" : "正在取得位置…" }
     if let m = plan.milkyWay, let b = plan.best { return "銀河中心 \(m.start.clock)–\(m.end.clock) 可拍，\(b.time.clock) 最高（\(Int(b.center))°）" }
     guard let dark = plan.dark else { return "今晚天空不會全黑。" }
-    if plan.moonLight > 0.4 { return "今晚月亮很亮（\(Int(plan.moonLight * 100))%），銀河會被蓋過。天空全黑 \(dark.start.clock)–\(dark.end.clock)。" }
+    // The moon matters only while it is up.
+    let night = plan.samples.filter { dark.contains($0.time) }, moonless = night.filter { $0.moon < 0 }
+    if plan.moonLight > 0.4, moonless.count < night.count {
+      let light = "今晚月亮很亮（\(Int(plan.moonLight * 100))%）"
+      guard let a = moonless.first?.time, let b = moonless.last?.time, b.timeIntervalSince(a) > 1800 else { return light + "，整晚都在天空，銀河會被蓋過。" }
+      return light + "，\(a.clock)–\(b.clock) 月亮不在天空，適合拍攝。"
+    }
     return "這個季節銀河中心晚上不在天空，仍拍得到較暗的銀河帶。天空全黑 \(dark.start.clock)–\(dark.end.clock)。"
   }
 }

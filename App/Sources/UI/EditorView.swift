@@ -5,6 +5,8 @@ import SwiftUI
 final class EditorModel: ObservableObject {
   @Published var shot: Shot { didSet { if shot.look != oldValue.look { render() } } }
   @Published private(set) var image: CGImage?
+  /// Whether the picture on the screen is the chart already.
+  @Published private(set) var isChart = false
   @Published private(set) var isBusy = true
   @Published private(set) var isWorking = false
   @Published var problem: String?
@@ -69,7 +71,7 @@ final class EditorModel: ObservableObject {
     if isRendering { isStale = true; return }
     guard let (l, s) = current else { return }
     isRendering = true
-    let needsGradient = showsChart && chartGradient == nil
+    let needsGradient = showsChart && chartGradient == nil, isForChart = showsChart
     Task {
       do {
         let r = try await background { () -> (CGImage, StarCore.Gradient) in
@@ -78,6 +80,7 @@ final class EditorModel: ObservableObject {
           return (Exporter.crop(try Renderer(gpu).image(l, s.look, g, step: step), s.margin / step), g)
         }
         image = r.0
+        isChart = isForChart
         if needsGradient { chartGradient = r.1 }
       } catch { problem = error.localizedDescription }
       isRendering = false
@@ -175,7 +178,7 @@ struct EditorView: View {
     GeometryReader { g in
       ZStack {
         if let i = editor.image {
-          Image(decorative: i, scale: 1, orientation: editor.showsChart ? .up : CaptureView.orientation(editor.shot.up)).resizable().scaledToFit().scaleEffect(zoom).offset(shift)
+          Image(i, scale: 1, orientation: editor.isChart ? .up : CaptureView.orientation(editor.shot.up), label: Text(editor.isChart ? "魚眼星圖" : "作品")).resizable().accessibilityIdentifier(editor.isChart ? "chart" : "picture").scaledToFit().scaleEffect(zoom).offset(shift)
         }
         if editor.isBusy || editor.isWorking { ProgressView().controlSize(.large) }
       }

@@ -45,7 +45,8 @@ final class ScreensTests: XCTestCase {
     sleep(2)
     shoot("5-editor")
     tap(app.buttons["魚眼星圖"])
-    sleep(3)
+    // The simulator is slow: the picture says when it is there.
+    XCTAssertTrue(app.images["chart"].waitForExistence(timeout: 60))
     shoot("6-star-chart")
     app.buttons["完成"].firstMatch.tap()
     tap(app.navigationBars["作品"].buttons["完成"])
@@ -55,6 +56,7 @@ final class ScreensTests: XCTestCase {
     if app.alerts.buttons["好"].waitForExistence(timeout: 3) { app.alerts.buttons["好"].tap() }
     app.tap()
     tap(app.buttons.containing(NSPredicate(format: "label BEGINSWITH '更多'")).firstMatch)
+    sleep(2)
     shoot("7-milky-way")
   }
 }
