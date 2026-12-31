@@ -45,7 +45,9 @@ jobs:
         with: { name: StarCam-ipa, path: build/StarCam.ipa, if-no-files-found: error }
       # Small enough for the branch with the results, so that `git fetch` brings the app as well.
       - if: always()
-        run: grep -E "error:|warning: |\*\* " archive.log | sort -u > errors.txt || true; node scripts/ci-report.mjs ios errors.txt archive.log build/StarCam.ipa
+        run: |
+          grep -E "error:|warning: |\*\* " archive.log | sort -u > errors.txt || true
+          node scripts/ci-report.mjs ios errors.txt archive.log build/StarCam.ipa
         env:
           GITHUB_TOKEN: ${{ github.token }}
           JOB_STATUS: ${{ job.status }}
