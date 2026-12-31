@@ -15,7 +15,7 @@ struct GalleryView: View {
           ScrollView {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 10)], spacing: 16) {
               ForEach(model.shots) { s in
-                Button { opened = s } label: { tile(s) }.buttonStyle(.plain)
+                Button { opened = s } label: { tile(s) }.buttonStyle(.plain).accessibilityIdentifier("shot")
                   .contextMenu { Button("刪除", systemImage: "trash", role: .destructive) { doomed = s } }
               }
             }.padding(16)

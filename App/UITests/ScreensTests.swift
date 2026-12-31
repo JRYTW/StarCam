@@ -24,6 +24,9 @@ final class ScreensTests: XCTestCase {
       return false
     }
     app.launch()
+    // The first page asks for the location; touching anything lets the monitor above answer.
+    let ask = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons["Allow While Using App"]
+    if ask.waitForExistence(timeout: 5) { ask.tap() }
     XCTAssertTrue(app.staticTexts["把手機螢幕朝下，平放在地上"].waitForExistence(timeout: 20))
     shoot("1-whole-sky")
     tap(app.buttons["今晚的天空"])
@@ -37,7 +40,7 @@ final class ScreensTests: XCTestCase {
     tap(app.buttons["作品"])
     XCTAssertTrue(app.navigationBars["作品"].waitForExistence(timeout: 5))
     shoot("4-gallery")
-    tap(app.scrollViews.buttons.firstMatch)
+    tap(app.buttons["shot"].firstMatch)
     XCTAssertTrue(app.sliders["曝光"].waitForExistence(timeout: 15))
     sleep(2)
     shoot("5-editor")

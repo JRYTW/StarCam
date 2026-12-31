@@ -77,7 +77,7 @@ private struct NightCurve: View {
       c.fill(Path(CGRect(x: 0, y: base, width: size.width, height: 1)), with: .color(Theme.line))
       let calendar = Calendar.current
       for q in s where calendar.component(.minute, from: q.time) < 5 && calendar.component(.hour, from: q.time) % 3 == 0 {
-        c.draw(Text(q.time.clock).font(.caption2).foregroundStyle(Theme.quiet), at: CGPoint(x: min(max(x(q.time), 16), size.width - 16), y: size.height - 7))
+        c.draw(Text("\(calendar.component(.hour, from: q.time)) 時").font(.caption2).foregroundStyle(Theme.quiet), at: CGPoint(x: min(max(x(q.time), 16), size.width - 16), y: size.height - 7))
       }
     }
     .accessibilityLabel("今晚銀河中心與月亮的高度")

@@ -49,6 +49,7 @@ targets:
           UIApplicationSupportsMultipleScenes: false
         # The picture knows by itself where the sky is; the controls stay where they are.
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiresFullScreen: true
         UIRequiredDeviceCapabilities: [arm64, metal]
         NSCameraUsageDescription: 用來拍攝星空與長曝光照片。
         NSLocationWhenInUseUsageDescription: 用來計算你所在地今晚銀河與月亮的時間和位置。位置只留在這台手機上。
