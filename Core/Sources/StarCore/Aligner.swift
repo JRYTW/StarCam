@@ -279,8 +279,12 @@ enum LensFit {
         guard n > 1e-9 else { continue }
         let u = axis / n, now = asin(min(1, n / 2)), f = lenses[views[i].lens].focal * 10
         for a in 0..<3 {
-          for b in 0..<3 { ata[(nl + q * 3 + a) * size + nl + q * 3 + b] += f * f * u[a] * u[b] }
-          atb[nl + q * 3 + a] -= f * f * u[a] * (now - angle)
+          let row = nl + q * 3 + a, pull: Double = f * f * u[a]
+          for b in 0..<3 {
+            let column = nl + q * 3 + b
+            ata[row * size + column] += pull * u[b]
+          }
+          atb[row] -= pull * (now - angle)
         }
       }
       guard let d = solveLinear(ata, atb), d.allSatisfy(\.isFinite) else { return false }
