@@ -180,6 +180,14 @@ public enum Mosaic {
     public var error: Double
     /// Turns brightness of the panel into that of the first one.
     public var gains: [Float]
+
+    public init(lenses: [Lens], rotations: [Rotation], joined: [Bool], error: Double, gains: [Float]) {
+      self.lenses = lenses
+      self.rotations = rotations
+      self.joined = joined
+      self.error = error
+      self.gains = gains
+    }
   }
 
   /// The turn of the sky over a place in `seconds`, in world axes (x north, y west, z up).
