@@ -1,0 +1,9 @@
+** ARCHIVE SUCCEEDED **
+/Users/runner/work/StarCam/StarCam/App/Sources/Camera/CameraController.swift:157:68: warning: capture of 'waiting' with non-Sendable type 'Once' in a '@Sendable' closure
+/Users/runner/work/StarCam/StarCam/App/Sources/Camera/CameraController.swift:159:62: warning: capture of 'waiting' with non-Sendable type 'Once' in a '@Sendable' closure
+/Users/runner/work/StarCam/StarCam/App/Sources/Camera/CameraController.swift:181:80: warning: capture of 'waiting' with non-Sendable type 'Once' in a '@Sendable' closure
+/Users/runner/work/StarCam/StarCam/App/Sources/Camera/CameraController.swift:182:48: warning: capture of 'waiting' with non-Sendable type 'Once' in a '@Sendable' closure
+/Users/runner/work/StarCam/StarCam/App/Sources/Camera/CameraController.swift:212:15: warning: capture of 'self' with non-Sendable type 'CameraController' in a '@Sendable' closure
+/Users/runner/work/StarCam/StarCam/App/Sources/Camera/CameraController.swift:217:32: warning: capture of 'request' with non-Sendable type 'CameraController.PhotoRequest' in a '@Sendable' closure
+/Users/runner/work/StarCam/StarCam/App/Sources/Camera/CameraController.swift:282:69: warning: capture of 'self' with non-Sendable type 'CameraController?' in a '@Sendable' closure
+2026-12-31 18:41:34.997 appintentsmetadataprocessor[2334:10676] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
