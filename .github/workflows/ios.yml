@@ -1,0 +1,86 @@
+name: iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: ['ci/**']
+    paths: ['App/**', 'Core/**', 'project.yml', 'scripts/**', '.github/workflows/ios.yml']
+
+# write: only for the branches ci/ios and ci/tests with the results.
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+# `shell: bash` turns on pipefail, so `| tee` cannot hide a failure.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  # Separate jobs: a failing screenshot must not hold back the IPA.
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version && swift --version
+      - run: brew install --quiet xcodegen && xcodegen generate
+      - name: Archive without signing
+        run: |
+          xcodebuild archive -project StarCam.xcodeproj -scheme StarCam -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath build/StarCam.xcarchive CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" 2>&1 | tee archive.log | grep -E "error:|\*\* " || true
+          test -d build/StarCam.xcarchive/Products/Applications/StarCam.app
+      - name: Package the IPA
+        run: |
+          mkdir -p build/ipa/Payload
+          cp -R build/StarCam.xcarchive/Products/Applications/StarCam.app build/ipa/Payload/
+          test -f build/ipa/Payload/StarCam.app/default.metallib
+          (cd build/ipa && zip -qry ../StarCam.ipa Payload)
+          ls -lh build/StarCam.ipa
+      - uses: actions/upload-artifact@v4
+        with: { name: StarCam-ipa, path: build/StarCam.ipa, if-no-files-found: error }
+      # Small enough for the branch with the results, so that `git fetch` brings the app as well.
+      - if: always()
+        run: grep -E "error:|warning: |\*\* " archive.log | sort -u > errors.txt || true; node scripts/ci-report.mjs ios errors.txt archive.log build/StarCam.ipa
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          JOB_STATUS: ${{ job.status }}
+
+  tests:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Core tests
+        working-directory: Core
+        run: swift test 2>&1 | tee ../core-tests.log
+      - run: brew install --quiet xcodegen && xcodegen generate
+      - name: App tests in the simulator
+        if: ${{ !cancelled() }}
+        run: |
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          names = [d['name'] for ds in json.load(sys.stdin)['devices'].values() for d in ds if d['name'].startswith('iPhone')]
+          print(sorted(names)[-1])")
+          echo "Using $DEVICE"
+          xcodebuild test -project StarCam.xcodeproj -scheme StarCam -destination "platform=iOS Simulator,name=$DEVICE" \
+            -resultBundlePath build/tests.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | tee app-tests.log | grep -E "error:|Test Case|\*\* "
+      - name: Screenshots
+        if: always()
+        run: |
+          xcrun xcresulttool export attachments --path build/tests.xcresult --output-path build/screenshots || true
+          mkdir -p screens
+          node -e '
+            const fs = require("fs"), d = "build/screenshots/";
+            for (const t of JSON.parse(fs.readFileSync(d + "manifest.json"))) for (const a of t.attachments)
+              if (/\.png$/.test(a.exportedFileName)) fs.copyFileSync(d + a.exportedFileName, "screens/" + a.suggestedHumanReadableName.replace(/_\d+_[0-9A-F-]+/, ""));
+          ' || true
+          find screens -name '*.png' -exec sips --resampleHeightWidthMax 1300 {} \; > /dev/null || true
+          node scripts/ci-report.mjs tests core-tests.log app-tests.log screens
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          JOB_STATUS: ${{ job.status }}

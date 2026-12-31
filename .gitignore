@@ -1,0 +1,8 @@
+.build/
+build/
+*.xcodeproj/
+App/Info.plist
+*.log
+sim-out/
+.DS_Store
+.build-test/
