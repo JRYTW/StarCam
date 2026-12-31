@@ -118,7 +118,11 @@ public struct Gradient: Codable, Equatable {
         for i in 0..<6 { ata[i * 7] += 1e-6 * Double(points.count) }
         guard let c = solveLinear(ata, atb) else { break }
         coefficients = c
-        let rest = points.map { p in p.c[ch] - Float((0..<6).reduce(0.0) { $0 + c[$1] * Double(p.basis[$1]) }) }
+        let rest = points.map { p -> Float in
+          var model = 0.0
+          for i in 0..<6 { model += c[i] * Double(p.basis[i]) }
+          return p.c[ch] - Float(model)
+        }
         let s = Stats.robust(rest)
         for k in rest.indices { keep[k] = rest[k] < s.median + 1.2 * s.sigma && rest[k] > s.median - 3 * s.sigma }
       }

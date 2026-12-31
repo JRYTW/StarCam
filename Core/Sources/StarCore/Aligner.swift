@@ -212,7 +212,13 @@ enum LensFit {
   }
 
   static func lengths(_ r: [Double]) -> [Double] {
-    stride(from: 0, to: r.count, by: 3).map { (r[$0] * r[$0] + r[$0 + 1] * r[$0 + 1] + r[$0 + 2] * r[$0 + 2]).squareRoot() }
+    var out: [Double] = []
+    out.reserveCapacity(r.count / 3)
+    for i in stride(from: 0, to: r.count, by: 3) {
+      let v = SIMD3<Double>(r[i], r[i + 1], r[i + 2])
+      out.append(dot(v, v).squareRoot())
+    }
+    return out
   }
 
   static func solve(_ views: inout [View], _ lenses: inout [Lens], _ pairs: [Pair], told: [Lens], rounds: Int) -> Bool {
@@ -266,7 +272,9 @@ enum LensFit {
       for (q, i) in free.enumerated() {
         guard let angle = views[i].angle else { continue }
         // Derivative of the angle for a small further turn: along the axis.
-        let r = views[i].rotation, axis = SIMD3(r.y.z - r.z.y, r.z.x - r.x.z, r.x.y - r.y.x)
+        let r = views[i].rotation
+        let ax: Double = r.y.z - r.z.y, ay: Double = r.z.x - r.x.z, az: Double = r.x.y - r.y.x
+        let axis = SIMD3<Double>(ax, ay, az)
         let n = dot(axis, axis).squareRoot()
         guard n > 1e-9 else { continue }
         let u = axis / n, now = asin(min(1, n / 2)), f = lenses[views[i].lens].focal * 10

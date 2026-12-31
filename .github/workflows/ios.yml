@@ -60,7 +60,8 @@ jobs:
       - name: Core tests
         working-directory: Core
         run: swift test 2>&1 | tee ../core-tests.log
-      - run: brew install --quiet xcodegen && xcodegen generate
+      - if: ${{ !cancelled() }}
+        run: brew install --quiet xcodegen && xcodegen generate
       - name: App tests in the simulator
         if: ${{ !cancelled() }}
         run: |

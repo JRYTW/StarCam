@@ -143,7 +143,9 @@ final class HalfImage: LinearImage {
     let ix = Int(x.rounded(.down)), iy = Int(y.rounded(.down))
     func weights(_ t: Float) -> SIMD4<Float> {
       let t2 = t * t, t3 = t2 * t
-      return SIMD4(-0.5 * t + t2 - 0.5 * t3, 1 - 2.5 * t2 + 1.5 * t3, 0.5 * t + 2 * t2 - 1.5 * t3, -0.5 * t2 + 0.5 * t3)
+      let a: Float = -0.5 * t + t2 - 0.5 * t3, b: Float = 1 - 2.5 * t2 + 1.5 * t3
+      let c: Float = 0.5 * t + 2 * t2 - 1.5 * t3, d: Float = -0.5 * t2 + 0.5 * t3
+      return SIMD4<Float>(a, b, c, d)
     }
     let wx = weights(x - Float(ix)), wy = weights(y - Float(iy))
     var sum = SIMD4<Float>.zero, lo = SIMD4<Float>(repeating: .infinity), hi = -lo
